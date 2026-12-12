@@ -1474,7 +1474,8 @@ const SCN={
   D:{go:'asset-P-41',q:"P-41's seal is due for replacement. Should we replace it?",hint:'D · P-41 is due for time-based replacement but healthy. The Advisor recommends deferring 6 months and shows the saving.'},
   E:{go:'commercial',hint:'E · Accounts ranked by predicted service demand, open recommendations and upsell candidates.'},
 };
-$$('.scn').forEach(b=>b.onclick=()=>{const k=b.dataset.scn,s=SCN[k];S.scn=k;$$('.scn').forEach(x=>x.classList.toggle('on',x===b));$('#hint').textContent=s.hint;
+$$('.scn').forEach(b=>b.onclick=()=>{const k=b.dataset.scn,s=SCN[k];S.scn=k;
+  if(k!=='E'&&S.today!==T0){stopPlay();S.today=T0;S.acache.clear();toast('Clock rewound to '+fmtD(T0)+' so scenario '+k+' starts from its scripted state.')}$$('.scn').forEach(x=>x.classList.toggle('on',x===b));$('#hint').textContent=s.hint;
   if(s.q)S.prefill={id:s.go.slice(6),q:s.q};
   if(location.hash==='#'+s.go)render();else location.hash=s.go;
   if(k==='E')setTimeout(()=>{const a=$('#accounts');a&&a.scrollIntoView({behavior:'smooth'})},80)});
